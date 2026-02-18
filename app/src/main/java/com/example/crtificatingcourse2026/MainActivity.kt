@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -53,39 +54,39 @@ fun CertificatingCourse(name: String, modifier: Modifier = Modifier) {
     ) {
 
         Box(
-            modifier = Modifier.fillMaxWidth().weight(1f),
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(id = R.drawable.unam),
+                painter = painterResource(
+                    id =R.drawable.unam
+                ),
                 contentDescription = null,
                 modifier = Modifier
                     .align(Alignment.TopStart)
+                    .padding(top = 0.1.dp, start = 8.dp)
                     .size(50.dp)
             )
 
             Image(
-                painter = painterResource(id = R.drawable.fi),
+                painter = painterResource(
+                    id =R.drawable.fi
+                ),
                 contentDescription = null,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
+                    .padding(top = 0.1.dp, end = 8.dp)
                     .size(55.dp)
-            )
+                )
 
-            // Logo de Android de fondo
-            Image(
-                painter = painterResource(id = R.drawable.android),
-                contentDescription = null,
-                alpha = 0.20F,
-                modifier = Modifier.fillMaxWidth()
-            )
-
+            //Alt + Enter para agregar bibliotecas manualmente
+            //Esta es una funcion para mostrar imagenes
             Column(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+
                 Text(
                     text = "Departamento de Desarrollo",
                     fontSize = 14.sp,
@@ -99,22 +100,32 @@ fun CertificatingCourse(name: String, modifier: Modifier = Modifier) {
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(top = 30.dp)
                 )
-
-                // El nombre ahora está dentro de la columna para que aparezca debajo del texto
-                Text(
-                    text = name,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
             }
-        }
 
+            Image(
+                painter = painterResource(
+                    id = R.drawable.android
+                ),
+                contentDescription = null,
+                alpha = 0.25F,
+                modifier = modifier
+                    .fillMaxWidth()
+            )
+            Text(
+                text = name,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = modifier
+                    .fillMaxWidth(),
+                textAlign = TextAlign.Center
+            )
+        }
         Text(
             text = "Ha completado de manera exitosa dos horas de curso",
             fontSize = 12.sp,
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(top = 0.00001.dp),
             textAlign = TextAlign.Center
         )
         Text(
@@ -122,31 +133,61 @@ fun CertificatingCourse(name: String, modifier: Modifier = Modifier) {
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 0.dp)
         )
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 40.dp),
+                .padding(top = 70.dp), // separa del "Android"
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            FirmaIndividual("Alfredo Olivas", R.drawable.firma1)
-            FirmaIndividual("Julion Alvarez", R.drawable.firma2)
-        }
-    }
-}
+            // Firma izquierda
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
 
-@Composable
-fun FirmaIndividual(nombre: String, idImagen: Int) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Image(
-            painter = painterResource(id = idImagen),
-            contentDescription = null,
-            modifier = Modifier.size(80.dp)
-        )
-        Text(text = nombre, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-        Text(text = "Representante", fontSize = 12.sp)
+                Image(
+                    painter = painterResource(id = R.drawable.firma1),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(80.dp)
+                )
+                Text(
+                    text = "Alfredo Olivas",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp
+                )
+                Text(
+                    text = "Representante",
+                    fontSize = 12.sp
+                )
+            }
+
+            // Firma derecha
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+
+                Image(
+                    painter = painterResource(id = R.drawable.firma2),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(80.dp)
+                )
+                Text(
+                    text = "Julion Alvarez",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp
+                )
+                Text(
+                    text = "Representante",
+                    fontSize = 12.sp
+                )
+            }
+        }
+
     }
 }
 
